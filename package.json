@@ -1,0 +1,22 @@
+{
+  "name": "void-heist",
+  "version": "1.0.0",
+  "description": "Void Heist: a 3D stealth heist game",
+  "scripts": {
+    "build": "python3 tools/build_www.py && npx cap sync android",
+    "icons": "python3 tools/make_icon.py assets && npx @capacitor/assets generate --android --iconBackgroundColor \"#04060d\" --iconBackgroundColorDark \"#04060d\" --splashBackgroundColor \"#04060d\" --splashBackgroundColorDark \"#04060d\""
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11",
+    "@fontsource/rajdhani": "^5.3.1",
+    "three": "^0.128.0"
+  }
+}

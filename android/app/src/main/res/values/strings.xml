@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Void Heist</string>
+    <string name="title_activity_main">Void Heist</string>
+    <string name="package_name">com.voidheist.game</string>
+    <string name="custom_url_scheme">com.voidheist.game</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.voidheist.game",
+  "appName": "Void Heist",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#04060d"
+  }
+}

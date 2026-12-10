@@ -1,0 +1,7 @@
+// Offline support for the web version. Pages and scripts load fresh when online; everything is cached for offline play.
+const CACHE='void-heist-d34a28e9d1',FILES=["./", "fonts/fonts.css", "fonts/rajdhani-latin-500-normal.woff2", "fonts/rajdhani-latin-600-normal.woff2", "fonts/rajdhani-latin-700-normal.woff2", "game.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "img/nill.jpg", "img/sable.jpg", "img/tamsin.jpg", "img/void.jpg", "index.html", "lib/CopyShader.js", "lib/EffectComposer.js", "lib/FXAAShader.js", "lib/LuminosityHighPassShader.js", "lib/Reflector.js", "lib/RenderPass.js", "lib/RoundedBoxGeometry.js", "lib/ShaderPass.js", "lib/UnrealBloomPass.js", "lib/three.min.js", "manifest.webmanifest"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const fresh=e.request.mode==='navigate'||/\.(html|js)$/.test(new URL(e.request.url).pathname);
+ const cached=()=>caches.match(e.request,{ignoreSearch:true});
+ e.respondWith(fresh?fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(k=>k.put(e.request,c));return r}).catch(cached):cached().then(r=>r||fetch(e.request)))});
